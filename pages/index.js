@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { supabase } from '../supabase';
 
 export default function Home() {
@@ -84,12 +85,16 @@ export default function Home() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredBusinesses.map((business) => (
           <div key={business.id} className="p-4 border rounded shadow">
-            <img
-              src={business.photo_url}
-              alt={business.name}
-              className="h-32 w-full object-cover mb-2 rounded"
-            />
-            <h2 className="text-xl font-semibold">{business.name}</h2>
+            <Link href={`/businesses/${business.id}`}>
+              <img
+                src={business.photo_url || '/placeholder-image.png'}
+                alt={business.name}
+                className="h-32 w-full object-cover mb-2 rounded cursor-pointer hover:opacity-80"
+              />
+            </Link>
+            <h2 className="text-xl font-semibold">
+              <Link href={`/businesses/${business.id}`}>{business.name}</Link>
+            </h2>
             <p className="text-gray-600">{business.category}</p>
             <p className="text-sm mt-2 text-gray-800">{business.description}</p>
           </div>
